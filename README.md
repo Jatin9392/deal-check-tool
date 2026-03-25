@@ -1,16 +1,44 @@
-# React + Vite
+# Deal Desk Copilot
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+An interactive pricing decision tool for B2B industrial suppliers — built to demonstrate how commercial pricing logic can be encoded into a real-time decision-support interface.
 
-Currently, two official plugins are available:
+🔗 **[Live Demo](https://jatin9392.github.io/deal-check-tool/)**
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
 
-## React Compiler
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## What it does
 
-## Expanding the ESLint configuration
+Pricing decisions in B2B sales are often locked in spreadsheets that only the analyst understands. This tool surfaces that logic in real time — so every deal is assessed consistently before it hits the pipeline.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- **Select a deal scenario** — WA Mining Corp, Fulton Hogan, or Cleanaway Ltd
+- **Adjust discount % and volume commitment** using live sliders
+- **Price waterfall** updates instantly — list price → volume rebate → negotiated discount → freight → net realised
+- **Margin band assessment** — Green (Approvable ≥22%), Amber (Escalate 16–22%), Red (Reject <16%)
+- **Commercial rationale** changes dynamically based on margin outcome
+- **Copy approval summary** — generates a ready-to-send email for the commercial director
+
+
+
+## The commercial logic
+
+| Band | Margin | Action |
+|------|--------|--------|
+| 🟢 Approvable | ≥ 22% | Approve at current terms |
+| 🟡 Escalate | 16–22% | Counter-offer or volume uplift required |
+| 🔴 Reject | < 16% | Renegotiate — below floor price |
+
+
+
+## Tech stack
+
+- React (Vite)
+- Pure CSS-in-JS — no UI library
+- Deployed via GitHub Pages
+
+
+
+## Background
+
+Built as a portfolio project to demonstrate how pricing analysts can move beyond static reporting — encoding commercial judgment into tools that sales teams can use in real time.
+
+The next iteration would connect to live CRM/ERP data so list price, discount ceiling, and floor price pull from actual customer records rather than hardcoded scenarios.
