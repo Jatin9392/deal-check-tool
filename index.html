@@ -9,5 +9,284 @@
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
+  <!--
+  ============================================
+  HOW-TO-USE BUTTON + MODAL
+  Paste this entire block just before </body>
+  in your index.html
+  ============================================
+-->
+
+<!-- 1. The floating button (top-right corner) -->
+<button id="howToBtn" aria-label="How to use this tool">
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="12" r="10"></circle>
+    <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+    <line x1="12" y1="17" x2="12.01" y2="17"></line>
+  </svg>
+  How to use this tool
+</button>
+
+<!-- 2. The modal -->
+<div id="howToModal" role="dialog" aria-modal="true" aria-labelledby="howToTitle">
+  <div class="howto-backdrop"></div>
+  <div class="howto-panel">
+    <button class="howto-close" id="howToClose" aria-label="Close">×</button>
+
+    <div class="howto-eyebrow">Sales Team Guide</div>
+    <h2 id="howToTitle">How to use Deal Desk Copilot</h2>
+    <p class="howto-lede">
+      Validate your B2B deals in seconds. The Copilot checks margin, pricing, and
+      guardrails in real time — so you know exactly what to do before submitting.
+    </p>
+
+    <div class="howto-steps">
+      <div class="howto-step">
+        <span class="howto-num">1</span>
+        <div>
+          <h4>Select your customer & deal type</h4>
+          <p>Use the dropdown (top-right) to pick the customer. Confirm the deal type — Transactional, Contract, or Tender.</p>
+        </div>
+      </div>
+      <div class="howto-step">
+        <span class="howto-num">2</span>
+        <div>
+          <h4>Enter deal value & term</h4>
+          <p>Set the Deal Value and Term (Spot Purchase, 12-month, etc.) in the Customer panel on the left.</p>
+        </div>
+      </div>
+      <div class="howto-step">
+        <span class="howto-num">3</span>
+        <div>
+          <h4>Adjust the discount slider</h4>
+          <p>Move the Discount % slider to model your proposed price. The Price Waterfall updates live on the right.</p>
+        </div>
+      </div>
+      <div class="howto-step">
+        <span class="howto-num">4</span>
+        <div>
+          <h4>Read the Price Waterfall</h4>
+          <p>See how List Price drops through Volume Rebate, Negotiated Discount, and Freight Recovery to reach Net Realised revenue.</p>
+        </div>
+      </div>
+      <div class="howto-step">
+        <span class="howto-num">5</span>
+        <div>
+          <h4>Check the Copilot's verdict</h4>
+          <p>The Copilot flags margin breaches and guardrail violations. Green = good to go · Amber = review · Red = escalation needed.</p>
+        </div>
+      </div>
+      <div class="howto-step">
+        <span class="howto-num">6</span>
+        <div>
+          <h4>Submit or escalate</h4>
+          <p>Approve within your delegated authority, or escalate directly from the tool. Every action is logged with a full audit trail.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="howto-tips">
+      <strong>Quick tips for Sales</strong>
+      <ul>
+        <li>If the Net Realised bar shows red, your deal is below the margin floor — adjust discount or escalate.</li>
+        <li>Volume Rebates only apply above contracted thresholds — check the customer's tier first.</li>
+        <li>Use the toggle in the header to switch between customers or deal scenarios.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<style>
+  /* Floating button */
+  #howToBtn {
+    position: fixed;
+    top: 20px;
+    right: 24px;
+    z-index: 999;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #1a73e8;
+    color: #fff;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 100px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(26, 115, 232, 0.35);
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+  }
+  #howToBtn:hover {
+    background: #1557b0;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px rgba(26, 115, 232, 0.5);
+  }
+  #howToBtn svg { flex-shrink: 0; }
+
+  /* Modal */
+  #howToModal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 40px 20px;
+    overflow-y: auto;
+  }
+  #howToModal.open { display: flex; }
+
+  .howto-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(8, 12, 18, 0.75);
+    backdrop-filter: blur(4px);
+  }
+
+  .howto-panel {
+    position: relative;
+    background: #1a1f29;
+    color: #e4e7ec;
+    border: 1px solid #2c3540;
+    border-radius: 12px;
+    max-width: 640px;
+    width: 100%;
+    padding: 40px 44px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    font-family: -apple-system, 'Segoe UI', Roboto, sans-serif;
+    animation: howtoSlide 0.25s ease;
+  }
+  @keyframes howtoSlide {
+    from { opacity: 0; transform: translateY(-12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .howto-close {
+    position: absolute;
+    top: 16px; right: 20px;
+    background: transparent;
+    border: none;
+    color: #8a93a3;
+    font-size: 28px;
+    cursor: pointer;
+    line-height: 1;
+    padding: 4px 10px;
+    border-radius: 6px;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+  .howto-close:hover { background: #2c3540; color: #fff; }
+
+  .howto-eyebrow {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: #5b9eff;
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+  .howto-panel h2 {
+    font-size: 24px;
+    font-weight: 600;
+    margin: 0 0 12px;
+    letter-spacing: -0.01em;
+    color: #fff;
+  }
+  .howto-lede {
+    font-size: 14.5px;
+    color: #aab3c0;
+    margin-bottom: 28px;
+    line-height: 1.55;
+  }
+
+  .howto-steps { display: flex; flex-direction: column; gap: 16px; margin-bottom: 28px; }
+  .howto-step {
+    display: grid;
+    grid-template-columns: 32px 1fr;
+    gap: 14px;
+    align-items: start;
+  }
+  .howto-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px; height: 28px;
+    background: #1a73e8;
+    color: #fff;
+    border-radius: 50%;
+    font-size: 13px;
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+  .howto-step h4 {
+    font-size: 14.5px;
+    font-weight: 600;
+    margin: 4px 0 4px;
+    color: #fff;
+  }
+  .howto-step p {
+    font-size: 13.5px;
+    color: #9aa3b2;
+    line-height: 1.5;
+    margin: 0;
+  }
+
+  .howto-tips {
+    background: rgba(26, 115, 232, 0.08);
+    border-left: 3px solid #1a73e8;
+    padding: 16px 20px;
+    border-radius: 6px;
+  }
+  .howto-tips strong {
+    display: block;
+    font-size: 13px;
+    color: #fff;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  .howto-tips ul {
+    margin: 0;
+    padding-left: 18px;
+    font-size: 13px;
+    color: #aab3c0;
+    line-height: 1.6;
+  }
+  .howto-tips li { margin-bottom: 4px; }
+
+  @media (max-width: 600px) {
+    .howto-panel { padding: 28px 24px; }
+    #howToBtn { top: 12px; right: 12px; padding: 8px 14px; font-size: 12px; }
+  }
+</style>
+
+<script>
+  (function() {
+    const btn   = document.getElementById('howToBtn');
+    const modal = document.getElementById('howToModal');
+    const close = document.getElementById('howToClose');
+    const backdrop = modal.querySelector('.howto-backdrop');
+
+    function openModal()  { modal.classList.add('open'); document.body.style.overflow = 'hidden'; }
+    function closeModal() { modal.classList.remove('open'); document.body.style.overflow = ''; }
+
+    btn.addEventListener('click', openModal);
+    close.addEventListener('click', closeModal);
+    backdrop.addEventListener('click', closeModal);
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+    // Auto-open on first visit (optional — comment out if not wanted)
+    if (!localStorage.getItem('dealcheck_howto_seen')) {
+      setTimeout(openModal, 600);
+      localStorage.setItem('dealcheck_howto_seen', '1');
+    }
+  })();
+</script>
+
+<!-- ============================================
+     END OF SNIPPET
+     ============================================ -->
   </body>
 </html>
